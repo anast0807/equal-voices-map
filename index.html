@@ -53,6 +53,35 @@ iframe {
   style="width:100%;height:100%;border:0;">
 
 </object>
+<script>
+
+const mapObject = document.getElementById('worldMap');
+
+mapObject.addEventListener('load', function() {
+
+  const svgDoc = mapObject.contentDocument;
+
+  const countries = svgDoc.querySelectorAll('path.country');
+
+  countries.forEach(function(country) {
+
+    country.addEventListener('click', function() {
+
+      svgDoc.querySelectorAll('path.country.selected').forEach(function(item) {
+
+        item.classList.remove('selected');
+
+      });
+
+      country.classList.add('selected');
+
+    });
+
+  });
+
+});
+
+</script>
 </body>
 
 </html>
