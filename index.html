@@ -57,29 +57,41 @@ iframe {
 
 const mapObject = document.getElementById('worldMap');
 
-mapObject.addEventListener('load', function() {
-
+function activateMap() {
   const svgDoc = mapObject.contentDocument;
+  if (!svgDoc) return;
 
   const countries = svgDoc.querySelectorAll('path.country');
 
   countries.forEach(function(country) {
+    if (country.dataset.clickReady) return;
+    country.dataset.clickReady = 'true';
+
+    country.dataset.originalFill =
+      country.style.getPropertyValue('fill');
 
     country.addEventListener('click', function() {
-
-      svgDoc.querySelectorAll('path.country.selected').forEach(function(item) {
-
-        item.classList.remove('selected');
-
+      countries.forEach(function(item) {
+        if (item !== country) {
+          item.style.setProperty(
+            'fill',
+            item.dataset.originalFill || '#F0EBE0',
+            'important'
+          );
+        }
       });
 
-      country.classList.add('selected');
-
+      country.style.setProperty(
+        'fill',
+        '#B89B7A',
+        'important'
+      );
     });
-
   });
+}
 
-});
+mapObject.addEventListener('load', activateMap);
+if (mapObject.contentDocument) activateMap();
 
 </script>
 </body>
