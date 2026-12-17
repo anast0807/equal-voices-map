@@ -71,6 +71,15 @@ function activateMap() {
       country.style.getPropertyValue('fill');
 
     country.addEventListener('click', function() {
+      const countryName =
+  country.getAttribute('data-country') ||
+  country.getAttribute('aria-label') ||
+  country.id.replace(/^country-/, '');
+
+window.parent.postMessage({
+  type: 'EV_COUNTRY_SELECTED',
+  country: countryName
+}, '*');
       countries.forEach(function(item) {
         if (item !== country) {
           item.style.setProperty(
