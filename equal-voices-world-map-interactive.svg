@@ -1,4 +1,8 @@
-<?xml version="1.0" encoding="utf-8"?> <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="523.6" viewBox="0 0 1000.0 523.6" version="1.1" preserveAspectRatio="xMidYMid meet"><style> .country { cursor: pointer; } .country:focus { outline: none; } /* Hover fill will be configured after the site color is chosen. */ </style>.ev-country {
+<?xml version="1.0" encoding="utf-8"?> <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="523.6" viewBox="0 0 1000.0 523.6" version="1.1" preserveAspectRatio="xMidYMid meet"><style> .country { cursor: pointer; } .country:focus { outline: none; } /* Hover fill will be configured after the site color is chosen. */ path.country:hover {
+  fill: #B89B7A !important;
+  cursor: pointer !important;
+}
+</style>.ev-country {
   cursor: pointer;
   transition: fill 0.2s ease;
 }
